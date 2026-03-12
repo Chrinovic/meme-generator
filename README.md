@@ -2,18 +2,18 @@
 
 ## Description
 
-Meme Riot Studio est maintenant structuré comme une application Laravel API + React SPA.
+Meme Riot Studio is built as a Laravel API with a React single-page interface.
 
-L’éditeur permet de :
+The editor lets you:
 
-- importer une image PNG ou JPG
-- générer le rendu du mème en direct via Canvas
-- ajuster le texte haut et bas
-- changer la taille du texte
-- activer ou désactiver le contour
-- télécharger le rendu final en PNG
-- sauvegarder le PNG généré dans la galerie
-- partager, copier le lien ou supprimer un mème enregistré
+- import a PNG or JPG image
+- preview the meme live with Canvas
+- adjust the top and bottom text
+- change the text size
+- enable or disable the outline
+- download the final render as a PNG
+- save the generated PNG to the gallery
+- share, copy the link, or delete a saved meme
 
 ## Stack
 
@@ -21,59 +21,59 @@ L’éditeur permet de :
 
 - Laravel 12
 - PHP 8.4
-- SQLite en développement
-- API JSON pour la galerie et l’enregistrement
+- SQLite for development
+- JSON API for gallery browsing and meme persistence
 
 ### Frontend
 
 - React 19
-- React Router
+- React Router 7
 - Vite
 - Tailwind CSS 4
-- HTML5 Canvas API
+- Canvas API
 
 ## Architecture
 
 ### Laravel
 
-- `routes/web.php` sert uniquement le shell SPA
-- `routes/api.php` expose l’API JSON
-- `app/Http/Requests/StoreMemeRequest.php` centralise la validation
-- `app/Http/Resources/MemeResource.php` formate les réponses API
-- `app/Services/MemeService.php` gère le stockage et la suppression
+- `routes/web.php` only serves the SPA shell
+- `routes/api.php` exposes the JSON API
+- `app/Http/Requests/StoreMemeRequest.php` centralizes validation
+- `app/Http/Resources/MemeResource.php` formats API responses
+- `app/Services/MemeService.php` handles file storage and deletion
 
 ### React
 
-- `resources/js/app.jsx` démarre l’application
-- `resources/js/App.jsx` déclare les routes client
-- `resources/js/pages/EditorPage.jsx` gère la composition du mème
-- `resources/js/pages/GalleryPage.jsx` gère la galerie
-- `resources/js/hooks/useMemeComposer.js` centralise la logique Canvas
+- `resources/js/app.jsx` is the application entry point
+- `resources/js/AppRoutes.jsx` declares the client routes
+- `resources/js/pages/EditorPage.jsx` manages meme composition
+- `resources/js/pages/GalleryPage.jsx` manages the gallery
+- `resources/js/hooks/useMemeComposer.js` centralizes the Canvas logic
 
 ## Installation
 
-1. Cloner le projet
+1. Clone the project
 
 ```bash
-git clone <url-du-repo>
+git clone <your-repository-url>
 cd meme-generator
 ```
 
-2. Installer les dépendances
+2. Install the dependencies
 
 ```bash
 composer install
 npm install
 ```
 
-3. Préparer l’environnement
+3. Prepare the environment
 
 ```bash
 copy .env.example .env
 php artisan key:generate
 ```
 
-4. Configurer SQLite
+4. Configure SQLite
 
 ```bash
 type nul > database\database.sqlite
@@ -81,21 +81,21 @@ php artisan migrate
 php artisan storage:link
 ```
 
-5. Lancer le projet
+5. Run the project
 
-Terminal 1 :
+Terminal 1:
 
 ```bash
 php artisan serve
 ```
 
-Terminal 2 :
+Terminal 2:
 
 ```bash
 npm run dev
 ```
 
-Application disponible sur `http://localhost:8000`
+Open `http://127.0.0.1:8000` in your browser.
 
 ## API
 
@@ -106,7 +106,7 @@ Application disponible sur `http://localhost:8000`
 
 ## Notes
 
-- les images sont stockées sur le disque `public`
-- les réponses de galerie sont paginées côté backend
-- le frontend React consomme uniquement l’API JSON
-- un build de production peut être généré avec `npm run build`
+- images are stored on the `public` disk
+- gallery responses are paginated by the backend
+- the React frontend communicates only with the JSON API
+- a production build can be generated with `npm run build`
