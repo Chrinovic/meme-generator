@@ -1,208 +1,112 @@
-🎭 Générateur de Mèmes – Mini Application Web
-📌 Description
+# Meme Riot Studio
 
-Cette application web permet de créer des mèmes personnalisés à partir d’une image importée par l’utilisateur.
+## Description
 
-- L’utilisateur peut :
+Meme Riot Studio est maintenant structuré comme une application Laravel API + React SPA.
 
-Ajouter un texte en haut et en bas de l’image
+L’éditeur permet de :
 
-Ajuster la taille du texte
+- importer une image PNG ou JPG
+- générer le rendu du mème en direct via Canvas
+- ajuster le texte haut et bas
+- changer la taille du texte
+- activer ou désactiver le contour
+- télécharger le rendu final en PNG
+- sauvegarder le PNG généré dans la galerie
+- partager, copier le lien ou supprimer un mème enregistré
 
-Activer ou désactiver le contour
+## Stack
 
-Télécharger le mème en format PNG
+### Backend
 
-Enregistrer le mème dans une galerie
+- Laravel 12
+- PHP 8.4
+- SQLite en développement
+- API JSON pour la galerie et l’enregistrement
 
-Supprimer ou partager un mème enregistré
+### Frontend
 
-Le rendu est généré dynamiquement côté client grâce à l’API Canvas de HTML5.
+- React 19
+- React Router
+- Vite
+- Tailwind CSS 4
+- HTML5 Canvas API
 
-- L’objectif de ce projet était de concevoir une mini-application complète, incluant :
+## Architecture
 
-Interface utilisateur
+### Laravel
 
-Traitement graphique côté front-end
+- `routes/web.php` sert uniquement le shell SPA
+- `routes/api.php` expose l’API JSON
+- `app/Http/Requests/StoreMemeRequest.php` centralise la validation
+- `app/Http/Resources/MemeResource.php` formate les réponses API
+- `app/Services/MemeService.php` gère le stockage et la suppression
 
-Enregistrement en base de données
+### React
 
-Stockage des fichiers
+- `resources/js/app.jsx` démarre l’application
+- `resources/js/App.jsx` déclare les routes client
+- `resources/js/pages/EditorPage.jsx` gère la composition du mème
+- `resources/js/pages/GalleryPage.jsx` gère la galerie
+- `resources/js/hooks/useMemeComposer.js` centralise la logique Canvas
 
-Interaction AJAX avec le backend
------------------------------------
-🛠 Stack Technique
-- Backend
+## Installation
 
-Laravel 12
+1. Cloner le projet
 
-PHP 8.4
-
-SQLite (environnement de développement)
-
-- Frontend
-
-Blade (templating Laravel)
-
-Tailwind CSS 4
-
-JavaScript natif
-
-HTML5 Canvas API
-
-- Outils
-
-Vite
-
-Git (versioning)
-
-SQLite pour la simplicité en développement
-----------------------------------------------
-⚙ Installation
-1️⃣ Cloner le projet
+```bash
 git clone <url-du-repo>
 cd meme-generator
+```
 
-2️⃣ Installer les dépendances
+2. Installer les dépendances
+
+```bash
 composer install
 npm install
+```
 
-3️⃣ Configuration
+3. Préparer l’environnement
 
-Copier le fichier d’environnement :
-
-cp .env.example .env
-
-
-Générer la clé :
-
+```bash
+copy .env.example .env
 php artisan key:generate
+```
 
-4️⃣ Base de données (SQLite)
+4. Configurer SQLite
 
-Créer le fichier :
-
-touch database/database.sqlite
-
-
-Puis lancer les migrations :
-
+```bash
+type nul > database\database.sqlite
 php artisan migrate
+php artisan storage:link
+```
 
-5️⃣ Lancer le projet
+5. Lancer le projet
 
 Terminal 1 :
 
+```bash
 php artisan serve
-
+```
 
 Terminal 2 :
 
+```bash
 npm run dev
+```
 
+Application disponible sur `http://localhost:8000`
 
-Application accessible sur :
+## API
 
-http://localhost:8000
+- `GET /api/memes`
+- `POST /api/memes`
+- `GET /api/memes/{meme}/download`
+- `DELETE /api/memes/{meme}`
 
+## Notes
 
---------------------------------
-
-🚀 Fonctionnalités
-🎨 Création de mème
-
-Import d’image (PNG / JPG)
-
-Drag & drop possible
-
-Aperçu en temps réel
-
-Ajustement dynamique de la taille du texte
-
-Activation/désactivation du contour
-
-Gestion automatique du retour à la ligne
-
-💾 Export
-
-Téléchargement du mème en PNG
-
-📂 Galerie
-
-Enregistrement en base de données
-
-Stockage des images via le disque public Laravel
-
-Pagination
-
-Suppression d’un mème
-
-Partage via lien direct
-
---------------------------------------------------------
-
-
-🧠 Notes Techniques
-🔹 Redimensionnement intelligent du canvas
-
-Les images trop grandes sont redimensionnées proportionnellement afin d’éviter des problèmes d’alignement et de performance.
-
-🔹 Canvas API
-
-Le texte est dessiné via :
-
-ctx.fillText()
-
-ctx.strokeText() pour le contour
-
-measureText() pour gérer automatiquement les retours à la ligne
-
-🔹 Gestion AJAX
-
-L’enregistrement en galerie se fait via fetch() avec :
-
-Token CSRF
-
-Réponse JSON
-
-Gestion d’erreurs
-
-Feedback utilisateur
-
-🔹 Sécurité
-
-Validation côté frontend (type et taille image)
-
-Validation côté backend (Laravel validation rules)
-
-Protection CSRF
-
-Nettoyage en cas d’erreur serveur
-
-🔹 Architecture
-
-Séparation claire Frontend / Backend
-
-Stockage des images dans storage/app/public
-
-Base SQLite en développement
-
-Code documenté pour la maintenabilité
-
------------------------------------------------
-
-📌 Perspectives d’amélioration
-
-Authentification utilisateur
-
-Galerie personnelle par utilisateur
-
-Templates prédéfinis
-
-Déploiement cloud
-
-Compression d’image automatique
-
--------------------------------------------------
-
-Projet réalisé dans le cadre d’un test technique d’admission.
+- les images sont stockées sur le disque `public`
+- les réponses de galerie sont paginées côté backend
+- le frontend React consomme uniquement l’API JSON
+- un build de production peut être généré avec `npm run build`
